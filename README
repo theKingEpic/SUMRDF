@@ -1,0 +1,37 @@
+=============
+SumRDF v0.1
+=============
+
+The archive contains three folders: benchmarks, DDB, and SumRDF.
+
+The benchmarks folder contains our test data for DBLP, LUBM, and WatDiv. For
+each dataset, the corresponding folder contains:
+    - a Turtle serialisation of the RDF graph,
+    - the SPARQL queries,
+    - an Excel file with the results of all our measurements, and
+    - a precomputed summary.
+    
+The DDB folder contains a zipped Eclipse project that can be used to import an
+RDF graph in a relational database system. After importing the project in
+Eclipse, please use the Configuration class to set the parameters to connect to
+the database, as well as the location of the RDF file to import. To import the
+graph in the database, please  run the Import.java class.
+
+Finally, the SumRDF folder contains a zipped Eclipse project and a runnable JAR.
+To execute the JAR file, run the following command in the shell
+
+    java -jar sumRDF-bin.jar -b "/PATH/TO/BENCHMARK" -d "graph.ttl" -o "output.txt" -t 20000
+
+where
+
+    * "/PATH/TO/BENCHMARK" is the path to one of the three benchmark folders
+      (e.g., "/Users/gstef/Desktop/release/benchmarks/DBLP/" or
+      "/Users/gstef/Desktop/release/benchmarks/LUBM/"),
+    
+    * "graph.ttl" is the name of the file occurring in the
+      "/PATH/TO/BENCHMARK/facts/" subfolder that we want to import (please note
+      that the files in the facts/ subfolder must be unzipped first),
+    
+    * "ouput.txt" is the name of the file where to print the output,
+    
+    * 20000 is the summary target size.
